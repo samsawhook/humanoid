@@ -77,7 +77,13 @@ export const RETURN_BUDGET: BudgetCategory[] = [
     lines: [
       { key: 'insurance', label: 'GEICO', amount: 149.5, basis: '$69 every two weeks.' },
       { key: 'fuel', label: 'Fuel', amount: 0, basis: 'One car — Sommer pays the gas on her side (20 Nov).' },
-      { key: 'maintenance', label: 'Maintenance', amount: 75, basis: 'Oil, tyres, the odd repair, averaged.' },
+      {
+        key: 'maintenance',
+        label: 'Maintenance & repairs',
+        amount: 200,
+        basis:
+          'Raised from $75 (your call, 28 Nov): a 2013 Expedition past 200k miles. ~$2,400 a year averaged — oil, tyres, brakes and about one real repair a year (coils, plugs, a sensor). MY ESTIMATE; the replacement in Sep 2027 is older and high-mileage too.',
+      },
     ],
   },
   {

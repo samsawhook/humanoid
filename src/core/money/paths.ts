@@ -93,9 +93,9 @@ export const PATH_ASSUMPTIONS = {
   /**
    * From your back-home budget (19 Nov): your spending $600, gifts $75, phone $150,
    * subscriptions $257.81, car (GEICO, fuel, upkeep) $474.50, HVAC and upkeep $169.95;
-   * utilities $0 on your side.
+   * utilities $0 on your side. Car maintenance raised $75 → $200 (28 Nov): +$125.
    */
-  personalSpendingMonthly: 1727,
+  personalSpendingMonthly: 1852,
   /** Tricare Select Reserve, family. Your figure. Kept in both paths. */
   tricareMonthly: 260,
   inflation: 0.025,
