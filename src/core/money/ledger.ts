@@ -17,7 +17,7 @@
 import { DEBTS, minimumPayment } from './debts'
 import { BUCKETS, runPlan, trajectory } from './briefing'
 import { CAR_LOAN_BALANCE, LATE_PAYMENTS_BALANCE, MORTGAGE_ARREARS_BALANCE, MORTGAGE_PAYMENT } from './obligations'
-import { PATH_ASSUMPTIONS, projectPath, saleMonth, sommerPath, sommerSaving, type PathKey, type PathMonth } from './paths'
+import { PATH_ASSUMPTIONS, projectPath, saleMonth, SOMMER_REFUND, sommerPath, sommerSaving, type PathKey, type PathMonth } from './paths'
 import { NOV1 } from './reconstruct'
 import { PAYMENT_INFO } from './execution'
 import type { Scenario } from './scenarios'
@@ -381,7 +381,8 @@ export function buildLedger(path: PathKey | 'country' | Scenario): Ledger {
       }
       savings = r2(Math.max(0, s))
       // Combined: Sommer's savings build while you are away (joined to the household's cash at home).
-      if (a.sommer.included) savings = r2(savings + (monthsIndex(m) - monthsIndex('2026-11') + 1) * sommerSaving(a))
+      if (a.sommer.included)
+        savings = r2(savings + (monthsIndex(m) - monthsIndex('2026-11') + 1) * sommerSaving(a) + (m >= SOMMER_REFUND.month ? SOMMER_REFUND.amount : 0))
       bal.gap = 0
     } else {
       checking = r2(Math.max(0, Math.min(cash, CHECKING_FLOAT)))

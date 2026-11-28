@@ -11,8 +11,8 @@ describe('planner: Sam, Sommer, Combined', () => {
   const both = buildLedger(sc)
   const her = buildSommerLedger(sc)
 
-  it('Sommer saves $850 a month while you are away', () => {
-    expect(cash(at(her, '2027-07'))).toBeCloseTo(9 * 850, 0)
+  it('Sommer saves $850 a month while you are away, plus her half of the refund', () => {
+    expect(cash(at(her, '2027-07'))).toBeCloseTo(9 * 850 + 1125, 0)
   })
 
   it('her side carries only her income and expenses', () => {

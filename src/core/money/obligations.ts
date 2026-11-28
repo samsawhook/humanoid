@@ -244,7 +244,7 @@ export const ALL_ONE_OFFS: OneOff[] = [
   },
   {
     key: 'tax_refund_2026',
-    label: '2026 tax refund (GUESS — e-file late Jan)',
+    label: '2026 tax refund — your half (GUESS — e-file late Jan)',
     /**
      * MY ESTIMATE (28 Nov), married filing jointly: Sommer $63k + your taxable Army pay
      * (drills Jan–Jul, one month of AT; deployment pay excluded) ~$9k + Uber net ~$1.5k;
@@ -254,10 +254,11 @@ export const ALL_ONE_OFFS: OneOff[] = [
      * if its anniversary fell in a combat-zone month (then it is excluded outright).
      * Range ~$1,800–4,000 (Sommer's W-4 is the swing). The credit is fully used against
      * tax, so no PATH hold: e-filed in late January, ~mid/late Feb. Replace with the real
-     * figure when the return is done.
+     * figure when the return is done. You and Sommer split refunds (28 Nov): this is your
+     * half of ~$2,250; hers goes to her savings (paths.ts, Sommer's side).
      */
     date: '2027-02-20',
-    amount: 2250,
+    amount: 1125,
   },
   {
     key: 'car_repair_dec',

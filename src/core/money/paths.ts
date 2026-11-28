@@ -504,9 +504,13 @@ export function reenlistOf(key: PathKey, a = PATH_ASSUMPTIONS): { bonus: number;
 /** Sommer's monthly saving: her take-home less her bills and fun money. */
 export const sommerSaving = (a = PATH_ASSUMPTIONS) => a.sommer.takeHome - a.sommer.bills - a.sommer.fun
 
-/** What Sommer has saved by the month you are home: her saving every month from Nov 2026. */
+/** Sommer's half of the 2026 tax refund (you split refunds, 28 Nov) — a GUESS, like yours (obligations.ts). */
+export const SOMMER_REFUND = { month: '2027-02', amount: 1125 }
+
+/** What Sommer has saved by the month you are home: her saving every month from Nov 2026, and her half of the refund. */
 export function sommerSavedBefore(homeMonth: string, a = PATH_ASSUMPTIONS): number {
-  return Math.max(0, monthIndex(homeMonth) - monthIndex('2026-11')) * sommerSaving(a)
+  const refund = monthIndex(SOMMER_REFUND.month) < monthIndex(homeMonth) ? SOMMER_REFUND.amount : 0
+  return Math.max(0, monthIndex(homeMonth) - monthIndex('2026-11')) * sommerSaving(a) + refund
 }
 
 /**
@@ -529,9 +533,11 @@ export function sommerPath(key: PathKey, a = PATH_ASSUMPTIONS): PathMonth[] {
     const atHome = !!samRow && 'Sommer at home — her household bills' in samRow.costs
     const pt = r2(a.sommer.takeHome * infl * a.sommer.partTimeShare)
     const fromSam = atHome ? r2(samRow!.costs['Sommer at home — her household bills']!) : 0
+    const refund: Record<string, number> = m === SOMMER_REFUND.month ? { 'Tax refund — her half (guess)': SOMMER_REFUND.amount } : {}
     const income: Record<string, number> = atHome
       ? { ...(pt > 0 ? { 'Sommer — part-time pay': pt } : {}), ...(fromSam > 0 ? { 'From Sam — household bills while home with the kids': fromSam } : {}) }
       : { 'Sommer — take-home pay': r2(a.sommer.takeHome * infl) }
+    Object.assign(income, refund)
     const ptFun = r2(Math.max(0, pt - a.sommer.bills * infl) / 2)
     const costs: Record<string, number> = {
       'Sommer — her bills (utilities, groceries, gas, baby…)': r2(a.sommer.bills * infl),

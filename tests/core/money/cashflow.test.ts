@@ -423,9 +423,9 @@ describe('the real plan', () => {
     // before homecoming even on this backstop path.
     // Since 2026-11-13 (nanny $2,400/mo, Nth untouchable) the open cards are reached
     // but not cleared before homecoming at plan — only their minimums plus a little.
-    // 28 Nov: no planned June emergency, and the 2026 tax refund (a guess, ~$2,000 late
-    // Feb): the open cards clear on 15 Apr, before home.
-    expect(cleared.open_cards?.clearedOn).toBe('2027-04-15')
+    // 28 Nov: no planned June emergency, and your half of the 2026 tax refund (a guess,
+    // ~$1,125 late Feb): the open cards clear mid-May, before home.
+    expect(cleared.open_cards?.clearedOn).toBe('2027-05-14')
     // The rest of the reserve and the closed balances wait until you are home — the SDP
     // payout funds them then. Closed-card minimums are still paid as bills throughout.
     expect(cleared.closed_cards?.clearedOn).toBe(null)
