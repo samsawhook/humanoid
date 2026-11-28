@@ -27,6 +27,14 @@ export interface Todo {
 
 export const TODOS: Todo[] = [
   {
+    id: 'wf-schwab-verify',
+    title: 'Finish Wells Fargo’s verification of the Schwab account',
+    next: 'Find the two small test deposits in Schwab, then enter the amounts in the Wells Fargo app (Transfer & Pay → linked external accounts).',
+    why: 'Until it is verified, Wells Fargo will not move money to or from Schwab — and the test deposits expire if left too long.',
+    due: '2026-12-05',
+    area: 'Money',
+  },
+  {
     id: 'nth-ach',
     title: 'Switch Nth to ACH',
     next: 'Set up the $500 ACH from the Bank of America side, or ask Nth for ACH details.',
