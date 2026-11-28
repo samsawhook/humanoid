@@ -276,6 +276,15 @@ export const ACTUALS: Actual[] = [
     payday: '2026-12-01',
     status: 'pending',
   },
+  {
+    // The 1 Dec nanny top-up, sent for the car instead (your note, 28 Nov).
+    date: '2026-11-28',
+    amount: 200,
+    description: 'Venmo to Sommer — car repair',
+    oneOffKey: 'car_repair_dec',
+    payday: '2026-12-01',
+    status: 'pending',
+  },
 ]
 
 /** Spent so far against one plan line or one-off, on one paycheck. */

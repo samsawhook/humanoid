@@ -151,6 +151,7 @@ const ONE_OFF_HOME: [RegExp, string, string][] = [
   [/^macc_/, 'personal', 'Education'],
   [/^anniversary_|^gift_/, 'sent', 'Gifts'],
   [/^geico_start/, 'car', ''],
+  [/^car_repair/, 'car', ''],
   [/^emergency_/, 'emergency', ''],
 ]
 

@@ -243,6 +243,14 @@ export const ALL_ONE_OFFS: OneOff[] = [
     amount: -74,
   },
   {
+    key: 'car_repair_dec',
+    label: 'Car repair — sent to Sommer (Expedition)',
+    /** Sent 28 Nov from the 1 Dec pay; dated after that payday so it books to it. */
+    date: '2026-12-02',
+    amount: -200,
+    note: 'Your call, 28 Nov: the 1 Dec nanny top-up went to Sommer for the car trouble she is having.',
+  },
+  {
     key: 'tx_registration',
     label: 'Texas vehicle registration — Expedition',
     date: '2026-11-23',
@@ -756,11 +764,12 @@ export const OBLIGATIONS: Obligation[] = [
     label: 'Nanny — top-up',
     /**
      * The nanny went to $2,400/mo, so $200 more each paycheck on top of the regular $1,000.
-     * Not on the 15 Nov paycheck (your call, 18 Nov); planned from 1 Dec.
+     * Not on the 15 Nov paycheck (your call, 18 Nov). Not on 1 Dec either: that $200 went
+     * to Sommer for the car instead (your call, 28 Nov) — see `car_repair_dec`. From 15 Dec.
      */
     amountPerPaycheck: SENT_HOME.perPaycheck - NANNY_REGULAR_PER_PAYCHECK,
     payDays: 'both',
-    activeFrom: '2026-12-01',
+    activeFrom: '2026-12-02',
     activeTo: null,
     priority: 25.5,
     kind: 'living',

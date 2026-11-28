@@ -23,13 +23,17 @@ describe('paycheck statement, gross to cash', () => {
     }
   })
 
-  it('books money to Sommer under Wife & Kids: nanny $1,000 on 15 Nov, top-up from 1 Dec; gifts too', () => {
+  it('books money to Sommer under Wife & Kids: nanny $1,000 on 15 Nov, top-up from 15 Dec; gifts too', () => {
     const s = paycheckStatement(all[0]!, all[1])
     const sent = s.spending.find((x) => x.key === 'sent')!
     expect(sent.label).toBe('Wife & Kids')
     expect(sent.lines.find((l) => l.key === 'support_home_deployed')!.spent).toBe(1000)
     expect(sent.lines.find((l) => l.key === 'nanny_topup')).toBeUndefined()
-    const dec = paycheckStatement(all[1]!, all[2]).spending.find((x) => x.key === 'sent')!
+    // 1 Dec's top-up went to the car instead (28 Nov); it is back on 15 Dec.
+    const dec1 = paycheckStatement(all[1]!, all[2])
+    expect(dec1.spending.find((x) => x.key === 'sent')!.lines.find((l) => l.key === 'nanny_topup')).toBeUndefined()
+    expect(dec1.spending.find((x) => x.key === 'car')!.lines.find((l) => l.key === 'car_repair_dec')!.amount).toBe(200)
+    const dec = paycheckStatement(all[2]!, all[3]).spending.find((x) => x.key === 'sent')!
     expect(dec.lines.find((l) => l.key === 'nanny_topup')!.amount).toBe(200)
     expect(sent.lines.some((l) => l.label.startsWith('Gifts'))).toBe(true)
     expect(s.spending.find((x) => x.key === 'personal')!.lines.some((l) => l.label.startsWith('Gifts'))).toBe(false)
