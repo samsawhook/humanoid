@@ -161,7 +161,7 @@ export const TODOS: Todo[] = [
     id: 'file-taxes',
     title: 'File the 2026 taxes as soon as e-filing opens',
     next: 'E-file jointly in late January with direct deposit. You need Sommer’s W-2, your DFAS W-2 (myPay), the Uber 1099 and mileage.',
-    why: 'The plan counts on ~$2,000 back by late February — it covers the course months. Your combat-zone extension lets you file late, but filing early is what gets the money.',
+    why: 'The plan counts on ~$2,250 back by late February, split with Sommer (~$1,125 each) — your half covers the course months. Your combat-zone extension lets you file late, but filing early is what gets the money.',
     due: '2027-02-01',
     from: '2027-01-20',
     area: 'Money',
