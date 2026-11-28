@@ -37,7 +37,9 @@ export const TODOS: Todo[] = [
   // The Nth money, automatic end to end (your call, 28 Nov): Wells Fargo → Schwab →
   // Falconer → CoOwnerFund → Peter. Each step a monthly automatic transfer, two days after
   // the one before so the money is there when it runs. Peter is due the 10th — arrived
-  // (28 Nov) — so the chain starts on the 1st and the last send is the 7th. Replaces the $30 wire.
+  // (28 Nov) — so the chain starts on the 1st. Falconer → CoOwnerFund is Bank of America
+  // to Bank of America, so it lands at once (28 Nov); Peter's send moves up to the 6th,
+  // which leaves room for a weekend before the 10th. Replaces the $30 wire.
   {
     id: 'auto-wf-schwab',
     title: 'Auto transfer 1 of 4: Wells Fargo → Schwab, monthly',
@@ -58,16 +60,16 @@ export const TODOS: Todo[] = [
   {
     id: 'auto-falconer-coowner',
     title: 'Auto transfer 3 of 4: Falconer → CoOwnerFund, monthly',
-    next: 'From Falconer, schedule the recurring transfer to CoOwnerFund on the 5th.',
-    why: 'Two days after Schwab’s, so it has arrived.',
+    next: 'In Bank of America, schedule the recurring transfer from Falconer to CoOwnerFund on the 5th.',
+    why: 'Bank of America to Bank of America: it lands at once, as soon as Schwab’s money is in Falconer.',
     due: '2026-12-15',
     area: 'Money',
   },
   {
     id: 'auto-coowner-peter',
     title: 'Auto transfer 4 of 4: CoOwnerFund → Peter, monthly',
-    next: 'From CoOwnerFund, schedule the recurring payment to Peter on the 7th — it must arrive by the 10th.',
-    why: 'The last step. Watch the first month: if a weekend makes it land after the 10th, move every date a day earlier.',
+    next: 'From CoOwnerFund, schedule the recurring payment to Peter on the 6th — it must arrive by the 10th.',
+    why: 'The last step, with a weekend’s room before the 10th. Check the first month that it lands in time.',
     due: '2026-12-15',
     area: 'Money',
   },
