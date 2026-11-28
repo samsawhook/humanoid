@@ -403,10 +403,16 @@ export function allocateAll(
 ): Allocation[] {
   const committed = walk(paychecks, obligations, () => 0, () => {}, oneOffs)
 
+  // What is in the account at its lowest after each payday: its remainder, or lower if
+  // a cost lands before the next pay (the next payday's opening buffer includes it). A
+  // course payment on the 8th between paydays dips checking even when every payday ends
+  // above zero — that dip, not just the payday balance, limits what may leave for savings.
   const suffixMin: number[] = new Array(committed.length)
   let running = Infinity
   for (let i = committed.length - 1; i >= 0; i--) {
-    running = Math.min(running, committed[i]!.remainder)
+    const next = committed[i + 1]
+    const low = next ? Math.min(committed[i]!.remainder, next.openingBuffer) : committed[i]!.remainder
+    running = Math.min(running, low)
     suffixMin[i] = running
   }
 

@@ -812,3 +812,26 @@ body:has(nav.rail) main { margin-left: 60px; }
 .install-pop { position: absolute; left: 52px; bottom: 0; z-index: 50; width: 300px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
 .install-pop ul { margin: 8px 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 760px) { .install-pop { left: auto; right: 0; bottom: 52px; } }
+
+/* Print / save as PDF: light on white, every colour kept, no menus or switches */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #f3f4f6;
+    --line: #d4d8de;
+    --text: #111418;
+    --muted: #4b5563;
+    --accent: #1f6fb2;
+    --grid: #e3e6ea;
+  }
+  html, body { background: #fff !important; color: var(--text) !important; min-height: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
+  nav.rail, .install-app, .install-pop, .whoswitch > .rb-who, .wide-toggle, .paymonth-toggle, .export-row, .levers-wrap, .picker { display: none !important; }
+  main, body:has(nav.rail) main, main:has(.mlayout) { margin: 0 !important; padding: 0 4px !important; max-width: none !important; }
+  .pcard { break-inside: auto; border-color: var(--line) !important; }
+  details.sec, .cash-glance, .set-aside, .pkpi, .lever, tr { break-inside: avoid; }
+  h2, h3, .paymonth-head { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
