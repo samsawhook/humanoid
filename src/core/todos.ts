@@ -35,12 +35,13 @@ export const TODOS: Todo[] = [
     area: 'Money',
   },
   // The Nth money, automatic end to end (your call, 28 Nov): Wells Fargo → Schwab →
-  // Falconer → CoOwnerFund → Peter. Each step a monthly automatic transfer, a few business
-  // days after the one before so the money is there when it runs. Replaces the $30 wire.
+  // Falconer → CoOwnerFund → Peter. Each step a monthly automatic transfer, two days after
+  // the one before so the money is there when it runs. Peter is due the 10th — arrived
+  // (28 Nov) — so the chain starts on the 1st and the last send is the 7th. Replaces the $30 wire.
   {
     id: 'auto-wf-schwab',
     title: 'Auto transfer 1 of 4: Wells Fargo → Schwab, monthly',
-    next: 'In the Wells Fargo app, schedule a recurring $500 transfer to Schwab on the 2nd of each month (after the 1st’s pay lands).',
+    next: 'In the Wells Fargo app, schedule a recurring $500 transfer to Schwab on the 1st of each month (the 1st’s pay is in by then).',
     why: 'Starts the chain. Needs the Schwab verification done first.',
     due: '2026-12-10',
     from: '2026-12-01',
@@ -49,7 +50,7 @@ export const TODOS: Todo[] = [
   {
     id: 'auto-schwab-falconer',
     title: 'Auto transfer 2 of 4: Schwab → Falconer, monthly',
-    next: 'In Schwab, schedule a recurring $500 transfer to Falconer on the 6th — three business days after Wells Fargo’s lands.',
+    next: 'In Schwab, schedule a recurring $500 transfer to Falconer on the 3rd.',
     why: 'The Nth money reaches Falconer by ACH, not a $30 wire.',
     due: '2026-12-15',
     area: 'Money',
@@ -57,16 +58,16 @@ export const TODOS: Todo[] = [
   {
     id: 'auto-falconer-coowner',
     title: 'Auto transfer 3 of 4: Falconer → CoOwnerFund, monthly',
-    next: 'From Falconer, schedule the recurring transfer to CoOwnerFund on the 9th.',
-    why: 'Three business days after Schwab’s arrives.',
+    next: 'From Falconer, schedule the recurring transfer to CoOwnerFund on the 5th.',
+    why: 'Two days after Schwab’s, so it has arrived.',
     due: '2026-12-15',
     area: 'Money',
   },
   {
     id: 'auto-coowner-peter',
     title: 'Auto transfer 4 of 4: CoOwnerFund → Peter, monthly',
-    next: 'From CoOwnerFund, schedule the recurring payment to Peter on the 12th.',
-    why: 'The last step; after this the chain runs by itself every month.',
+    next: 'From CoOwnerFund, schedule the recurring payment to Peter on the 7th — it must arrive by the 10th.',
+    why: 'The last step. Watch the first month: if a weekend makes it land after the 10th, move every date a day earlier.',
     due: '2026-12-15',
     area: 'Money',
   },
