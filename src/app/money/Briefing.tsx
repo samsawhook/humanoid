@@ -291,7 +291,6 @@ export function Briefing() {
     },
   ]
   const trendMarkers = [
-    ...EMERGENCIES.map((e) => ({ date: e.date, label: usd0(-e.amount), kind: 'event' as const })),
     ...(base.mortgageCurrent ? [{ date: base.mortgageCurrent, label: 'House current', kind: 'milestone' as const }] : []),
     ...(base.openCardsClear ? [{ date: base.openCardsClear, label: 'Open cards clear', kind: 'milestone' as const }] : []),
   ]
@@ -332,7 +331,7 @@ export function Briefing() {
         </div>
         <div className="lede">
           {usd0(OBSERVED_NET_MONTHLY)}/mo take-home, Roth TSP at 5%, {usd0(SENT_HOME.perPaycheck * 2)}/mo home (nanny + household). The plan
-          assumes {usd0(emergencyTotal)} of emergencies and still pays everything. The deployment is
+          carries no planned emergency; the stress test below shows what one would do. The deployment is
           the window: it ends {nice(HORIZON.departure)}, and the moves below are worth doing inside it.
         </div>
       </div>
@@ -701,8 +700,8 @@ export function Briefing() {
         title="Cash for coming home, if things go wrong"
         caption={
           <>
-            The plan assumes one emergency, in June ({usd0(emergencyTotal)}). A quiet year is worth{' '}
-            {signed(calm.outcome.comingHomeCash - base.comingHomeCash)}. What breaks something is an emergency
+            The plan carries no planned emergency. A June one ({usd0(emergencyTotal)}) would cost{' '}
+            {signed(stress.find((s) => s.case.key === 'base')!.outcome.comingHomeCash - calm.outcome.comingHomeCash)} of coming-home cash. What breaks something is an emergency
             between December and March, while the catch-ups, the collection and the course use every spare
             dollar: a February one leaves {usd0(feb.outcome.billsUnpaid)} unpaid — which is why the playbook
             below exists.

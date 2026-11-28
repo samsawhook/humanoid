@@ -380,7 +380,9 @@ describe('the real plan', () => {
     )
     const demoted = balanceClearedOn(allocateAll(pays, bufferLast, ONE_OFFS), bufferLast)
 
-    expect(demoted.open_cards!.paid).toBeGreaterThan(cleared.open_cards!.paid)
+    // Both now clear the open cards before home (28 Nov: no planned emergency): demoting
+    // the buffer clears them no later, and the buffer gets less.
+    expect(demoted.open_cards!.clearedOn! <= cleared.open_cards!.clearedOn!).toBe(true)
     const starter = (run: ReturnType<typeof allocateAll>) =>
       run.reduce((t, a) => t + (a.lines.find((l) => l.key === 'emergency_starter')?.allocated ?? 0), 0)
     expect(starter(allocateAll(pays, bufferLast, ONE_OFFS))).toBeLessThan(starter(allocations))
@@ -421,7 +423,8 @@ describe('the real plan', () => {
     // before homecoming even on this backstop path.
     // Since 2026-11-13 (nanny $2,400/mo, Nth untouchable) the open cards are reached
     // but not cleared before homecoming at plan — only their minimums plus a little.
-    expect(cleared.open_cards?.clearedOn).toBe(null)
+    // 28 Nov: with no planned June emergency, the open cards clear on 15 Jun, before home.
+    expect(cleared.open_cards?.clearedOn).toBe('2027-06-15')
     // The rest of the reserve and the closed balances wait until you are home — the SDP
     // payout funds them then. Closed-card minimums are still paid as bills throughout.
     expect(cleared.closed_cards?.clearedOn).toBe(null)

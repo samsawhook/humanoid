@@ -40,16 +40,14 @@ describe('the briefing', () => {
   })
 
   it('pays an emergency from the fund first, and the fund refills', () => {
-    const draws = base.allocations.flatMap((a) => a.draws ?? [])
-    // With Christmas in December the buffer is not funded until March, so February's
-    // emergency finds it empty and lands on checking; June's is paid from the fund.
+    // The plan carries no planned emergency since 28 Nov; the June stress case does.
+    const june = stressTest().find((c) => c.case.key === 'base')!.outcome
+    const draws = june.allocations.flatMap((a) => a.draws ?? [])
     expect(draws.length).toBeGreaterThanOrEqual(1)
     for (const d of draws) expect(d.group).toBe('emergency_fund')
-    // Home in June: the June emergency lands days before the last payday, so the fund
-    // has no time to refill — but the cash is there, in checking.
-    // With the $75/mo international pass (18 Nov) it comes home short of the full $1,000.
-    // With the phone pass, the MAcc course and GEICO from Nov, it comes home well short of $1,000.
-    expect(base.emergencyFund + base.checking).toBeGreaterThanOrEqual(50)
+    expect(june.emergencyFund + june.checking).toBeGreaterThanOrEqual(50)
+    // Without it, the starter fund is full ($1,000) by the time you are home.
+    expect(base.emergencyFund).toBeGreaterThanOrEqual(1000 - 0.01)
   })
 
   it('lands only the uncovered part of an emergency on checking', () => {
@@ -120,8 +118,8 @@ describe('stress test', () => {
     expect(by('base').outcome.comingHomeCash).toBeGreaterThan(by('three').outcome.comingHomeCash)
   })
 
-  it('treats the base case as the plan itself', () => {
-    expect(by('base').outcome.netPosition).toBeCloseTo(base.netPosition, 2)
+  it('treats the no-emergency case as the plan itself (28 Nov: no planned emergency)', () => {
+    expect(by('none').outcome.netPosition).toBeCloseTo(base.netPosition, 2)
   })
 
   /**

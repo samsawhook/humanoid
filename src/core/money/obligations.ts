@@ -378,7 +378,11 @@ export const FEB_EMERGENCY: OneOff = {
   drawsFrom: 'emergency_fund',
 }
 
-/** The emergency the base plan carries: one, in June. */
+/**
+ * A June house/HVAC emergency, for the stress test only. The plan no longer carries a
+ * planned emergency (your call, 28 Nov): real ones are paid from the emergency fund when
+ * they happen.
+ */
 export const EMERGENCIES: OneOff[] = [
   {
     key: 'emergency_house',
@@ -389,10 +393,7 @@ export const EMERGENCIES: OneOff[] = [
   },
 ]
 
-export const ONE_OFFS: OneOff[] = [
-  ...ALL_ONE_OFFS.filter((o) => o.date >= PLAN_AS_OF),
-  ...EMERGENCIES,
-]
+export const ONE_OFFS: OneOff[] = [...ALL_ONE_OFFS.filter((o) => o.date >= PLAN_AS_OF)]
 
 /**
  * What the drill back pay buys, in order, whenever it turns up.

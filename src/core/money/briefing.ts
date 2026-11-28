@@ -275,8 +275,8 @@ export interface StressCase {
 }
 
 export const STRESS_CASES: StressCase[] = [
-  { key: 'none', label: 'Nothing goes wrong', emergencies: [] },
-  { key: 'base', label: 'One emergency (June) — the plan', emergencies: EMERGENCIES },
+  { key: 'none', label: 'Nothing goes wrong — the plan', emergencies: [] },
+  { key: 'base', label: 'One emergency (June)', emergencies: EMERGENCIES },
   { key: 'feb', label: 'A February emergency too', emergencies: [FEB_EMERGENCY, ...EMERGENCIES] },
   {
     key: 'three',
