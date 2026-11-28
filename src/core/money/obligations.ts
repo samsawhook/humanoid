@@ -243,6 +243,20 @@ export const ALL_ONE_OFFS: OneOff[] = [
     amount: -74,
   },
   {
+    key: 'tax_refund_2026',
+    label: '2026 tax refund (GUESS — e-file late Jan)',
+    /**
+     * MY ESTIMATE (28 Nov), married filing jointly: Sommer $63k + your taxable Army pay
+     * (drills Jan–Jul, one month of AT; deployment pay excluded) ~$9k + Uber net ~$1.5k;
+     * tax ~$4.4k less the $2,200 child credit, + ~$200 self-employment tax ≈ $2.5k owed,
+     * against ~$3.9k withheld. Range $1,500–3,500 (Sommer's W-4 is the swing). The credit
+     * is fully used against tax, so no PATH hold: e-filed in late January, ~mid/late Feb.
+     * Replace with the real figure when the return is done.
+     */
+    date: '2027-02-20',
+    amount: 2000,
+  },
+  {
     key: 'car_repair_dec',
     label: 'Car repair — sent to Sommer (Expedition)',
     /** Sent 28 Nov from the 1 Dec pay; dated after that payday so it books to it. */

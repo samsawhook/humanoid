@@ -115,8 +115,10 @@ describe('stress test', () => {
   const by = (k: string) => runs.find((r) => r.case.key === k)!
 
   it('gets worse as more goes wrong', () => {
-    expect(by('none').outcome.comingHomeCash).toBeGreaterThan(by('base').outcome.comingHomeCash)
-    expect(by('base').outcome.comingHomeCash).toBeGreaterThan(by('three').outcome.comingHomeCash)
+    // Net position, not checking alone: an emergency the plan sees coming is held for in
+    // checking (and so pays less off the cards), which can leave MORE in checking.
+    expect(by('none').outcome.netPosition).toBeGreaterThan(by('base').outcome.netPosition)
+    expect(by('base').outcome.netPosition).toBeGreaterThan(by('three').outcome.netPosition)
   })
 
   it('treats the no-emergency case as the plan itself (28 Nov: no planned emergency)', () => {

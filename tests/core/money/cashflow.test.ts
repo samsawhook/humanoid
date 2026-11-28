@@ -423,8 +423,9 @@ describe('the real plan', () => {
     // before homecoming even on this backstop path.
     // Since 2026-11-13 (nanny $2,400/mo, Nth untouchable) the open cards are reached
     // but not cleared before homecoming at plan — only their minimums plus a little.
-    // 28 Nov: with no planned June emergency, the open cards clear on 15 Jun, before home.
-    expect(cleared.open_cards?.clearedOn).toBe('2027-06-15')
+    // 28 Nov: no planned June emergency, and the 2026 tax refund (a guess, ~$2,000 late
+    // Feb): the open cards clear on 15 Apr, before home.
+    expect(cleared.open_cards?.clearedOn).toBe('2027-04-15')
     // The rest of the reserve and the closed balances wait until you are home — the SDP
     // payout funds them then. Closed-card minimums are still paid as bills throughout.
     expect(cleared.closed_cards?.clearedOn).toBe(null)
@@ -474,6 +475,10 @@ describe('the real plan', () => {
       for (const a of allocations) {
         const line = a.lines.find((l) => l.key === ORDER[i]!.line)
         if (!line || line.allocated === 0) continue
+        // A line whose window has closed (the SDP, once you leave theatre) cannot be
+        // filled any more, so the next one may take the slack.
+        const aboveDef = OBLIGATIONS.find((o) => o.key === ORDER[i - 1]!.line)
+        if (aboveDef?.activeTo && a.paycheck.periodEnd > aboveDef.activeTo) continue
         // Something reached line i on this payday, so line i-1 must be settled.
         expect(above!.paid).toBeGreaterThanOrEqual(above!.cap - 0.005)
       }

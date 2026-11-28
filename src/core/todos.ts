@@ -158,6 +158,15 @@ export const TODOS: Todo[] = [
     area: 'Army & VA',
   },
   {
+    id: 'file-taxes',
+    title: 'File the 2026 taxes as soon as e-filing opens',
+    next: 'E-file jointly in late January with direct deposit. You need Sommer’s W-2, your DFAS W-2 (myPay), the Uber 1099 and mileage.',
+    why: 'The plan counts on ~$2,000 back by late February — it covers the course months. Your combat-zone extension lets you file late, but filing early is what gets the money.',
+    due: '2027-02-01',
+    from: '2027-01-20',
+    area: 'Money',
+  },
+  {
     id: 'reenlist',
     title: 'Re-enlistment bonus — amount and schedule',
     next: 'Ask the retention NCO: how much, and is it lump-sum or half up front?',
