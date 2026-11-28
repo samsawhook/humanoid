@@ -249,12 +249,15 @@ export const ALL_ONE_OFFS: OneOff[] = [
      * MY ESTIMATE (28 Nov), married filing jointly: Sommer $63k + your taxable Army pay
      * (drills Jan–Jul, one month of AT; deployment pay excluded) ~$9k + Uber net ~$1.5k;
      * tax ~$4.4k less the $2,200 child credit, + ~$200 self-employment tax ≈ $2.5k owed,
-     * against ~$3.9k withheld. Range $1,500–3,500 (Sommer's W-4 is the swing). The credit
-     * is fully used against tax, so no PATH hold: e-filed in late January, ~mid/late Feb.
-     * Replace with the real figure when the return is done.
+     * against ~$3.9k withheld. Plus SLRP (your note): DFAS withholds 22% on the payment
+     * to the lender, against a ~12% top bracket — ~$260 back on a ~$2,600 payment, more
+     * if its anniversary fell in a combat-zone month (then it is excluded outright).
+     * Range ~$1,800–4,000 (Sommer's W-4 is the swing). The credit is fully used against
+     * tax, so no PATH hold: e-filed in late January, ~mid/late Feb. Replace with the real
+     * figure when the return is done.
      */
     date: '2027-02-20',
-    amount: 2000,
+    amount: 2250,
   },
   {
     key: 'car_repair_dec',
