@@ -1,3 +1,4 @@
+import { MonthTabs } from './MonthTabs'
 import type { Allocation } from '@/core/money/allocation'
 import { EARLY_PAY_BUSINESS_DAYS, depositFor } from '@/core/money/statements'
 import { BUCKETS } from '@/core/money/briefing'
@@ -1355,8 +1356,9 @@ export function PaydayFocus({
       <h2 style={{ marginTop: 8 }}>Paychecks by month</h2>
       <p className="sub" style={{ marginBottom: 10 }}>
         Paid-so-far as of your last update: <strong>{nice(asOf.date)}, {asOf.time}</strong> ({asOf.source}
-        {asOf.availableBalance != null && <>; {usd(asOf.availableBalance)} available then</>}). The 1st and the
-        15th sit side by side; tick <em>One-month view</em> to see the month summed. Tap a category to open it.{' '}
+        {asOf.availableBalance != null && <>; {usd(asOf.availableBalance)} available then</>}). Each month shows
+        the 1st, the 15th and the two summed (<em>One-month view</em>; on a phone, the 1st / 15th / Month tabs, or swipe). Tap a category to
+        open it.{' '}
         <strong className="todo-label">Highlighted</strong> lines are yours to do.
       </p>
       <div className="legend-row">
@@ -1399,6 +1401,7 @@ export function PaydayFocus({
                   <input type="checkbox" /> One-month view
                 </label>
               )}
+              {cards[0] && cards[1] && <MonthTabs hasSecond initial={cards[0].tag.startsWith('Done') || cards[1].tag === 'Now' ? 1 : 0} />}
             </div>
             {(['sommer', 'both'] as const).map((w) => {
               const make = w === 'sommer' ? sommerStatement : combinedStatement

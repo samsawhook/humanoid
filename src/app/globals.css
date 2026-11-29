@@ -814,6 +814,32 @@ body:has(nav.rail) main { margin-left: 60px; }
 @media (max-width: 760px) { .install-pop { left: auto; right: 0; bottom: 52px; } }
 
 /* Print / save as PDF: light on white, every colour kept, no menus or switches */
+/* ---- Pay cards on phones: one paycheck at a time --------------------------- */
+.month-tabs { display: none; }
+@media (max-width: 820px) {
+  /* The month name stays in view under the menu while its card scrolls past. */
+  .paymonth-head { position: sticky; top: calc(47px + max(6px, env(safe-area-inset-top))); z-index: 4; background: var(--bg);
+    margin: 0 -12px 8px; padding: 8px 12px; align-items: center; border-bottom: 1px solid var(--line); }
+  .paymonth-toggle { display: none; }
+  .month-tabs { display: inline-flex; }
+  .month-tabs button { min-width: 54px; }
+  /* The 1st and the 15th side by side, swiped. */
+  .paymonth .pgrid.split { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; align-items: flex-start;
+    margin: 0 -12px; padding: 0 12px 4px; scroll-padding: 0 12px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .paymonth .pgrid.split::-webkit-scrollbar { display: none; }
+  .paymonth .pgrid.split > * { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .paymonth .pgrid.split > .pcard-empty { display: none; }
+  .paymonth:has(.paymonth-toggle input:checked) .pgrid.split { display: none; }
+  /* The month card drops the advisor columns (seven benchmarks a line) on a phone: they
+     need ~1,000px. The lights stay on the lines; the columns are on a wider screen. */
+  .paymonth .pcard-bench .pcol { min-width: 0; }
+  .paymonth .pcard-bench .pcard-body { overflow-x: visible; }
+  .paymonth .pcard-bench .bench-head, .paymonth .pcard-bench .bench-row > .bstrip { display: none; }
+  .paymonth .pcard-bench .bench-row { display: block; }
+  /* "Expand across" means nothing on a phone. */
+  .paymonth .wide-toggle { display: none; }
+}
+
 /* ---- Phones ---------------------------------------------------------------- */
 /* Grid children with wide, scrollable content must be allowed to shrink, or the
    page itself scrolls sideways. */
