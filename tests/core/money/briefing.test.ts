@@ -23,7 +23,9 @@ const base = runPlan()
  */
 // 23 Nov: Citi and Capital One moved to the 1st; 15 Nov's $106 was never sent, so it
 // carries forward and Christmas is short $106 less.
-const XMAS_GAP = 87.34
+// 29 Nov: the bank tie (bankTie.ts) puts the ~$301 the bank held above plan on 28 Nov back
+// into the plan; it covers the $87.34, so Christmas is paid in full.
+const XMAS_GAP = 0
 /** Subscriptions run over budget and show it themselves (19 Nov) — shown as gaps, not bills missed. */
 const GAP_LINES = ['christmas', 'subscriptions', 'subscriptions_mid', 'nordvpn']
 const unpaidBesidesChristmas = (o: ReturnType<typeof runPlan>) =>

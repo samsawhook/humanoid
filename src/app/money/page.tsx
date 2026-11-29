@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import { projectPaychecks } from '@/core/money/paychecks'
 import {
   allocateAll,
@@ -91,7 +92,7 @@ const COLOR: Record<string, string> = {
 
 export default function MoneyPage() {
   const paychecks = projectPaychecks(HORIZON_START, HORIZON_END)
-  const allocations = allocateAll(paychecks, OBLIGATIONS, ONE_OFFS)
+  const allocations = allocateAll(paychecks, OBLIGATIONS, PLAN_ONE_OFFS)
   const summary = summarize(allocations)
   const cleared = balanceClearedOn(allocations, OBLIGATIONS)
   const steadySlack = steadyMonthlySlack(allocations)

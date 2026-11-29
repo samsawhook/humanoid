@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import {
   LAW_SCHOOLS,
   HOUSE,
@@ -47,7 +48,7 @@ export default function JdPage() {
   const opening = balanceSheet('2026-08-05', OPENING_BALANCE_SHEET)
 
   // What the deployment actually does to the sheet, taken from the cash-flow model.
-  const allocations = allocateAll(projectPaychecks('2026-08-15', TIMELINE.lastPayday), OBLIGATIONS, ONE_OFFS)
+  const allocations = allocateAll(projectPaychecks('2026-08-15', TIMELINE.lastPayday), OBLIGATIONS, PLAN_ONE_OFFS)
   const cleared = balanceClearedOn(allocations, OBLIGATIONS)
   const paid = (key: string) =>
     allocations.reduce((s, a) => s + (a.lines.find((l) => l.key === key)?.allocated ?? 0), 0)

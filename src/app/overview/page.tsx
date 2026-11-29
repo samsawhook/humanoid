@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import Link from 'next/link'
 import { projectPaychecks } from '@/core/money/paychecks'
 import { allocateAll, summarize } from '@/core/money/allocation'
@@ -13,7 +14,7 @@ export const dynamic = 'force-dynamic'
  */
 export default function HomePage() {
   const today = new Date().toISOString().slice(0, 10)
-  const allocations = allocateAll(projectPaychecks(today, TIMELINE.lastPayday), OBLIGATIONS, ONE_OFFS)
+  const allocations = allocateAll(projectPaychecks(today, TIMELINE.lastPayday), OBLIGATIONS, PLAN_ONE_OFFS)
   const summary = summarize(allocations)
   const next = allocations[0]
 

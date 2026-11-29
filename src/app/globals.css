@@ -818,7 +818,7 @@ body:has(nav.rail) main { margin-left: 60px; }
 .month-tabs { display: none; }
 @media (max-width: 820px) {
   /* The month name stays in view under the menu while its card scrolls past. */
-  .paymonth-head { position: sticky; top: calc(47px + max(6px, env(safe-area-inset-top))); z-index: 4; background: var(--bg);
+  .paymonth-head { position: sticky; top: calc(47px + max(6px, env(safe-area-inset-top))); z-index: 4; background: var(--bg); flex-wrap: wrap; row-gap: 6px;
     margin: 0 -12px 8px; padding: 8px 12px; align-items: center; border-bottom: 1px solid var(--line); }
   .paymonth-toggle { display: none; }
   .month-tabs { display: inline-flex; }
@@ -836,6 +836,14 @@ body:has(nav.rail) main { margin-left: 60px; }
   .paymonth .pcard-bench .pcard-body { overflow-x: visible; }
   .paymonth .pcard-bench .bench-head, .paymonth .pcard-bench .bench-row > .bstrip { display: none; }
   .paymonth .pcard-bench .bench-row { display: block; }
+  /* "Advisors" (Month tab) brings them back, stacked under each line: name over value. */
+  .paymonth.show-adv .pcard-bench .bench-row > .bstrip:not(:empty) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 6px 0 4px; }
+  .paymonth.show-adv .pcard-bench .bcell { flex-direction: column; gap: 1px; padding: 4px 2px; background: var(--panel-2); font-size: 12px; white-space: normal; text-align: center; line-height: 1.2; }
+  .paymonth.show-adv .pcard-bench .bcell::before { content: attr(data-h); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .paymonth.show-adv .pcard-bench .bcell .bdot { position: absolute; margin: 0; }
+  .paymonth.show-adv .pcard-bench .bcell { position: relative; }
+  .paymonth.show-adv .pcard-bench .bcell .bdot { top: 4px; right: 4px; width: 7px; height: 7px; }
+  .month-tabs .adv-btn { margin-left: 4px; border-left: 1px solid var(--line); }
   /* "Expand across" means nothing on a phone. */
   .paymonth .wide-toggle { display: none; }
 }

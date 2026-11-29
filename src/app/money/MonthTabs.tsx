@@ -11,6 +11,11 @@ import { useEffect, useRef, useState } from 'react'
 export function MonthTabs({ hasSecond, initial }: { hasSecond: boolean; initial: 0 | 1 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<0 | 1 | 2>(initial)
+  const [adv, setAdv] = useState(false)
+  const showAdv = (on: boolean) => {
+    setAdv(on)
+    month()?.classList.toggle('show-adv', on)
+  }
 
   const month = () => ref.current?.closest('.paymonth') as HTMLElement | null
   const toggle = () => month()?.querySelector<HTMLInputElement>('.paymonth-toggle input') ?? null
@@ -57,6 +62,11 @@ export function MonthTabs({ hasSecond, initial }: { hasSecond: boolean; initial:
           {x.label}
         </button>
       ))}
+      {tab === 2 && (
+        <button className={`adv-btn ${adv ? 'on' : ''}`} aria-pressed={adv} onClick={() => showAdv(!adv)} title="Advisor benchmarks under each line">
+          Advisors
+        </button>
+      )}
     </div>
   )
 }

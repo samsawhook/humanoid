@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import { loadPlan } from '@/db/load'
 import { adminItemsFor } from '@/core/money/adminItems'
 import { allocateAll } from '@/core/money/allocation'
@@ -37,7 +38,7 @@ export default async function WeekPage() {
   // Payday transfers are real, dated, pinned work — they belong in the queue, not
   // only on a finance page nobody opens at 06:00.
   const admin = adminItemsFor(
-    allocateAll(projectPaychecks(TODAY, addLocalDays(TODAY, 60)), OBLIGATIONS, ONE_OFFS),
+    allocateAll(projectPaychecks(TODAY, addLocalDays(TODAY, 60)), OBLIGATIONS, PLAN_ONE_OFFS),
     plan.resolveId('money'),
   )
   const queue = orderQueue([...plan.items, ...admin.items], plan.nodes, TODAY)

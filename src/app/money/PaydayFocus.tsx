@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import { MonthTabs } from './MonthTabs'
 import type { Allocation } from '@/core/money/allocation'
 import { EARLY_PAY_BUSINESS_DAYS, depositFor } from '@/core/money/statements'
@@ -430,12 +431,13 @@ function BenchStrip({ b }: { b?: BenchRow }) {
   if (!b) return <div className="bstrip" aria-hidden />
   return (
     <div className="bstrip">
-      <span className="bcell you" title={b.key === 'invest' ? 'Your share of gross, with the Army’s match' : 'Your share of gross'}>
+      <span className="bcell you" data-h="You" title={b.key === 'invest' ? 'Your share of gross, with the Army’s match' : 'Your share of gross'}>
         {b.you.toFixed(1)}%
       </span>
-      {b.cells.map((c) => (
+      {b.cells.map((c, k) => (
         <span
           key={c.key}
+          data-h={BENCH_NAMES[k + 1]}
           className={`bcell light-${c.light}`}
           title={`${c.tip}${c.light !== 'none' ? ` — you are ${LIGHT_TEXT[c.light]}` : ''}`}
         >
@@ -447,12 +449,14 @@ function BenchStrip({ b }: { b?: BenchRow }) {
   )
 }
 
+const BENCH_NAMES = ['You', 'Typical', 'Advisor', 'Robo', 'Ramsey', 'Kiyosaki', 'Plan']
+
 function BenchHeader() {
   return (
     <div className="bench-head">
       <span />
       <div className="bstrip">
-        {['You', 'Typical', 'Advisor', 'Robo', 'Ramsey', 'Kiyosaki', 'Plan'].map((h) => (
+        {BENCH_NAMES.map((h) => (
           <span key={h} className="bcell">
             {h}
           </span>
@@ -1347,7 +1351,7 @@ export function PaydayFocus({
       savings: savingsAfter[i] ?? 0,
       short: a.lines.reduce((s, l) => s + l.shortfall, 0),
       spendable: spendableFrom(a.paycheck.payDate),
-      setAside: setAsideFor(allocations, i, OBLIGATIONS, ONE_OFFS) as SetAside | undefined,
+      setAside: setAsideFor(allocations, i, OBLIGATIONS, PLAN_ONE_OFFS) as SetAside | undefined,
     }
   }
 

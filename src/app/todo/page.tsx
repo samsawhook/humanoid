@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import { TIMELINE } from '@/core/money/rates'
 import { projectPaychecks } from '@/core/money/paychecks'
 import { allocateAll, paydayActions, type Allocation } from '@/core/money/allocation'
@@ -37,7 +38,7 @@ const dayMon = (d: string) => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7))
  */
 export default function TodoPage() {
   const today = todayInTexas()
-  const allocations = allocateAll(projectPaychecks(PLAN_START, TIMELINE.lastPayday), OBLIGATIONS, ONE_OFFS)
+  const allocations = allocateAll(projectPaychecks(PLAN_START, TIMELINE.lastPayday), OBLIGATIONS, PLAN_ONE_OFFS)
   const kindOf = new Map(OBLIGATIONS.map((o) => [o.key, o.kind]))
   const isDebt = (key: string) => {
     const k = kindOf.get(key)

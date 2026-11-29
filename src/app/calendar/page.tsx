@@ -1,3 +1,4 @@
+import { PLAN_ONE_OFFS } from '@/core/money/bankTie'
 import { TIMELINE } from '@/core/money/rates'
 import { projectPaychecks } from '@/core/money/paychecks'
 import { allocateAll } from '@/core/money/allocation'
@@ -159,7 +160,7 @@ function PlanGantt({ today }: { today: LocalDate }) {
 
 export default function CalendarPage() {
   const today = todayInTexas()
-  const allocations = allocateAll(projectPaychecks(today, TIMELINE.lastPayday), OBLIGATIONS, ONE_OFFS)
+  const allocations = allocateAll(projectPaychecks(today, TIMELINE.lastPayday), OBLIGATIONS, PLAN_ONE_OFFS)
   const admin = adminItemsFor(allocations)
   const laneLabel = (k: LaneKey) => LANES.find((l) => l.key === k)!.label.split(' — ')[0]
   const next = upcoming(today).slice(0, 24)

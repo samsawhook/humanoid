@@ -15,6 +15,7 @@
  * Pure. No clock, no network.
  */
 
+import { PLAN_ONE_OFFS } from './bankTie'
 import type { LocalDate } from '../types'
 import { projectPaychecks, round2 } from './paychecks'
 import {
@@ -70,7 +71,7 @@ export interface PlanInputs {
   oneOffs: OneOff[]
 }
 
-export const BASE_INPUTS: PlanInputs = { obligations: OBLIGATIONS, oneOffs: ONE_OFFS }
+export const BASE_INPUTS: PlanInputs = { obligations: OBLIGATIONS, oneOffs: PLAN_ONE_OFFS }
 
 export interface Outcome {
   allocations: Allocation[]
@@ -310,7 +311,7 @@ export const STRESS_CASES: StressCase[] = [
 ]
 
 export function stressTest(cases: StressCase[] = STRESS_CASES) {
-  const nonEmergency = ONE_OFFS.filter((o) => ![...EMERGENCIES, FEB_EMERGENCY].some((e) => e.key === o.key))
+  const nonEmergency = PLAN_ONE_OFFS.filter((o) => ![...EMERGENCIES, FEB_EMERGENCY].some((e) => e.key === o.key))
   return cases.map((c) => ({
     case: c,
     totalHit: round2(-c.emergencies.reduce((s, e) => s + e.amount, 0)),
