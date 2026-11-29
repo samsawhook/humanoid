@@ -63,13 +63,13 @@ export default function TodoPage() {
     }))
     .filter((p) => p.lines.length > 0)
   return (
-    <main>
+    <>
       <h1>To-do</h1>
       <p className="sub">
         What you can do today, soonest deadline first: a call, a letter, a form. Things that can&rsquo;t be done yet (a payday&rsquo;s
         transfers before the money lands, letters that need a posted payment) wait below until their day. Ticks are kept in this browser.
       </p>
       <TodoList todos={TODOS} today={today} paydays={paydays} debts={debts} />
-    </main>
+    </>
   )
 }

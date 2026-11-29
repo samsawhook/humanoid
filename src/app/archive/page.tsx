@@ -13,7 +13,7 @@ const ARCHIVED: { href: string; label: string; note: string }[] = [
 
 export default function ArchivePage() {
   return (
-    <main>
+    <>
       <h1>Archive</h1>
       <p className="sub">Off the menu, but still here.</p>
       <div className="archive-list">
@@ -31,6 +31,6 @@ export default function ArchivePage() {
           ),
         )}
       </div>
-    </main>
+    </>
   )
 }
