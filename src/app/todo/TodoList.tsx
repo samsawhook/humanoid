@@ -17,6 +17,18 @@ export interface PaydayTask {
   lines: { label: string; amount: number; howTo?: string; short: number }[]
 }
 
+/** A to-do built from the plan (a creditor with its next payments listed under it). */
+export interface ExtraTask {
+  id: string
+  title: string
+  next: string
+  why: string
+  due: string | null
+  from?: string
+  area: string
+  detail: PaydayTask['lines'] | null
+}
+
 export interface DebtTask {
   id: string
   payday: string
@@ -28,7 +40,19 @@ export interface DebtTask {
 }
 
 /** The list, with checkboxes kept in this browser. */
-export function TodoList({ todos, today, paydays, debts }: { todos: Todo[]; today: string; paydays: PaydayTask[]; debts: DebtTask[] }) {
+export function TodoList({
+  todos,
+  today,
+  paydays,
+  debts,
+  extra = [],
+}: {
+  todos: Todo[]
+  today: string
+  paydays: PaydayTask[]
+  debts: DebtTask[]
+  extra?: ExtraTask[]
+}) {
   const [done, setDone] = useState<Record<string, boolean>>({})
   const [showDone, setShowDone] = useState(false)
   useEffect(() => {
@@ -68,6 +92,7 @@ export function TodoList({ todos, today, paydays, debts }: { todos: Todo[]; toda
       area: 'Debt payment',
       detail: null as PaydayTask['lines'] | null,
     })),
+    ...extra.map((t) => ({ ...t, from: t.from as string | undefined })),
     ...todos.map((t) => ({ ...t, from: t.from as string | undefined, detail: null as PaydayTask['lines'] | null })),
   ].sort((a, b) => (a.due ?? '9999') .localeCompare(b.due ?? '9999'))
   const [showLater, setShowLater] = useState(false)
