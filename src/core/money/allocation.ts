@@ -73,6 +73,12 @@ export interface Obligation {
    * named destination by construction.
    */
   sweep?: boolean
+  /**
+   * Paid whole or not at all (a mortgage payment: the servicer holds a partial in suspense
+   * and still counts the month missed). Short of the whole amount, nothing goes and the
+   * money stays in checking; a sweep line with a balance cap waits until it can clear it.
+   */
+  wholeOnly?: boolean
   execution?: 'automatic' | 'manual'
   /** Where it actually happens. Shown on the action, so there is no thinking to do. */
   howTo?: string
@@ -111,6 +117,11 @@ export interface AllocationLine {
   /** Set when proration reduced the ask, so a part-period charge is legible. */
   proratedFrom?: number
   allocated: number
+  /**
+   * A whole-only payment that did not fit: nothing went, the money stayed in checking, and
+   * the balance it pays carries on to be paid whole later. Unpaid only if it never is.
+   */
+  heldWhole?: boolean
   shortfall: number
   kind: ObligationKind
 }
@@ -239,9 +250,14 @@ export function allocate(
    */
   const paidHere: Record<string, number> = {}
 
+  /** A whole payment did not fit: what is left stays in checking toward it, not to savings. */
+  let holding = false
   for (const o of due) {
     const discretionary = isDiscretionary(o)
-    const ceiling = discretionary ? Math.min(available, drainLeft) : available
+    if (holding && discretionary) continue
+    // A whole-only sweep (the mortgage arrears) is owed: it may use what is in checking,
+    // not just what the backward pass frees, once that covers the whole payment.
+    const ceiling = discretionary && !o.wholeOnly ? Math.min(available, drainLeft) : available
 
     let requested = o.sweep
       ? Math.max(0, ceiling)
@@ -262,7 +278,15 @@ export function allocate(
 
     if (requested <= 0) continue
 
-    const allocated = round2(Math.max(0, Math.min(ceiling, requested)))
+    let allocated = round2(Math.max(0, Math.min(ceiling, requested)))
+    if (o.wholeOnly) {
+      const whole = o.sweep ? capRemaining : requested
+      if (allocated < whole - 0.005) {
+        holding = true
+        if (o.sweep) continue
+        allocated = 0
+      }
+    }
     available = round2(available - allocated)
     paidHere[capKey] = round2((paidHere[capKey] ?? 0) + allocated)
     if (discretionary) drainLeft = round2(drainLeft - allocated)
@@ -281,6 +305,7 @@ export function allocate(
         : {}),
       allocated,
       shortfall: round2(requested - allocated),
+      ...(o.wholeOnly && allocated === 0 ? { heldWhole: true } : {}),
       kind: o.kind,
     })
   }
@@ -416,6 +441,9 @@ export function allocateAll(
     suffixMin[i] = running
   }
 
+  // Whole-only sweeps (the mortgage arrears) are paid in the first pass too, so the
+  // buffers above already allow for them: they do not count as drained again.
+  const whole = new Set(obligations.filter((o) => o.wholeOnly).map((o) => o.key))
   let drained = 0
   return walk(
     paychecks,
@@ -425,7 +453,7 @@ export function allocateAll(
       drained = round2(
         drained +
           a.lines
-            .filter((l) => l.kind === GAUGE || l.swept || l.target)
+            .filter((l) => (l.kind === GAUGE || l.swept || l.target) && !whole.has(l.key))
             .reduce((s, l) => s + l.allocated, 0),
       )
     },
@@ -561,10 +589,16 @@ export function steadyMonthlySlack(allocations: Allocation[]): number {
 
 export function summarize(allocations: Allocation[]): CashflowSummary {
   const short = allocations.filter((a) => a.totalShortfall > 0)
-  const bindingOf = (a: Allocation) =>
+  // A held whole payment is late, not unpaid, when its balance is paid later in the plan.
+  const madeGood = (i: number, l: AllocationLine) =>
+    l.heldWhole === true &&
+    l.capGroup !== undefined &&
+    allocations.slice(i + 1).reduce((t, a) => t + a.lines.filter((x) => (x.capGroup ?? x.key) === l.capGroup || x.key === l.capGroup).reduce((u, x) => u + x.allocated, 0), 0) >=
+      l.shortfall - 0.005
+  const bindingOf = (a: Allocation, i = allocations.indexOf(a)) =>
     round2(
       a.lines
-        .filter((l) => l.kind !== GAUGE && !l.target)
+        .filter((l) => l.kind !== GAUGE && !l.target && !madeGood(i, l))
         .reduce((s, l) => s + l.shortfall, 0),
     )
   const bindingShort = allocations.filter((a) => bindingOf(a) > 0)

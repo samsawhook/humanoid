@@ -346,7 +346,7 @@ export function buildLedger(path: PathKey | 'country' | Scenario): Ledger {
       payInOrder(sum((k) => k === 'student_loan_payment'), ['student_loan'], bal, pay)
       payInOrder(sum((k) => k === 'late_payments'), ['caine'], bal, pay)
       payInOrder(sum((_, c) => c === 'car_payoff'), ['car'], bal, pay)
-      payInOrder(sum((_, c) => c === 'mortgage_arrears'), ['arrears'], bal, pay)
+      payInOrder(sum((k, c) => c === 'mortgage_arrears' || k === 'mortgage_arrears'), ['arrears'], bal, pay)
       if (m === '2026-11') pay.chamberlain = 0
     } else {
       // Home: the path's debt budget, scheduled payments first, then the priority order.

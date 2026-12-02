@@ -269,6 +269,14 @@ export const ALL_ONE_OFFS: OneOff[] = [
     note: 'Your call, 28 Nov: the 1 Dec nanny top-up went to Sommer for the car trouble she is having.',
   },
   {
+    key: 'car_repair_dec_2',
+    label: 'Car emergency — sent to Sommer (Expedition)',
+    /** Venmo to Sommer, 1 Dec, from the 1 Dec pay (your screenshot, 2 Dec). Booked like car_repair_dec. */
+    date: '2026-12-02',
+    amount: -700,
+    note: 'The Expedition again (2 Dec): $700 to Sommer on top of the $200 on 28 Nov.',
+  },
+  {
     key: 'tx_registration',
     label: 'Texas vehicle registration — Expedition',
     date: '2026-11-23',
@@ -868,11 +876,12 @@ export const OBLIGATIONS: Obligation[] = [
     activeFrom: '2026-12-15',
     activeTo: '2026-12-15',
     /**
-     * LAST of all the bills — below the Chase agreement, the designated give — so a
-     * tight December cuts Christmas before it cuts anything owed. Not a target: it is
-     * a promise to your family, and if it cannot be paid the page should say so.
+     * Ahead of the mortgage catch-up (2 Dec): Wife & Kids money is never the give. With
+     * the $700 car emergency, the 15 Dec cheque cannot cover both, so Christmas is paid
+     * in full and the catch-up waits — the short part is made good from 15 Feb
+     * (`mortgage_arrears`). Was 39.5, below everything owed.
      */
-    priority: 39.5,
+    priority: 37.9,
     kind: 'living',
     execution: 'manual',
     howTo: 'Send home on 15 December, or spend it directly. One amount, then it is done.',
@@ -1123,6 +1132,7 @@ export const OBLIGATIONS: Obligation[] = [
     activeTo: MORTGAGE_CATCHUP_LAST,
     priority: 38,
     /** A bill, not the gauge: if it cannot be paid in full the page should say so. */
+    wholeOnly: true,
     kind: 'secured_recurring',
     balanceCap: MORTGAGE_ARREARS_BALANCE,
     capGroup: 'mortgage_arrears',
@@ -1201,6 +1211,7 @@ export const OBLIGATIONS: Obligation[] = [
     activeFrom: '2027-01-16',
     activeTo: null,
     priority: 40,
+    wholeOnly: true,
     kind: 'arrears_catchup',
     balanceCap: MORTGAGE_ARREARS_BALANCE,
     execution: 'manual',

@@ -94,7 +94,7 @@ describe('one-off inflows', () => {
 
   it('puts a one-off to work in the waterfall rather than leaving it idle', () => {
     const swept = (all: typeof without) =>
-      all.reduce((t, a) => t + a.lines.filter((l) => l.swept).reduce((u, l) => u + l.allocated, 0), 0)
+      all.reduce((t, a) => t + a.lines.filter((l) => l.swept && l.key !== 'mortgage_arrears').reduce((u, l) => u + l.allocated, 0), 0)
     expect(swept(withOneOffs)).toBeGreaterThan(swept(without))
   })
 

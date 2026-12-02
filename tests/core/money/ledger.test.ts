@@ -17,9 +17,9 @@ describe('balance ledger', () => {
     expect(law.points[i + 2]!.phase).not.toBe(macc.points[i + 2]!.phase)
   })
 
-  it('pays off the car in November, the mortgage arrears in January and Caine & Weiner in February', () => {
+  it('pays off the car in November, the mortgage arrears in March and Caine & Weiner in February', () => {
     expect(payoffOf(law, 'car').month).toBe('2026-11')
-    expect(payoffOf(law, 'arrears').month).toBe('2027-01')
+    expect(payoffOf(law, 'arrears').month).toBe('2027-03')
     expect(payoffOf(law, 'caine').month).toBe('2027-02')
   })
 

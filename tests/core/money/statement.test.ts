@@ -45,7 +45,7 @@ describe('one-month view', () => {
   it('sums the 1st and the 15th line by line', async () => {
     const { combineStatements } = await import('@/core/money/statement')
     const all = allocateAll(projectPaychecks(PLAN_START, TIMELINE.lastPayday), OBLIGATIONS, ONE_OFFS)
-    const i = all.findIndex((a) => a.paycheck.scheduledDate === '2026-12-01')
+    const i = all.findIndex((a) => a.paycheck.scheduledDate === '2027-01-01')
     const a = paycheckStatement(all[i]!, all[i + 1])
     const b = paycheckStatement(all[i + 1]!, all[i + 2])
     const m = combineStatements([a, b])
@@ -54,7 +54,7 @@ describe('one-month view', () => {
     expect(m.netCash.total).toBeCloseTo(a.netCash.total + b.netCash.total, 2)
     const spend = (s: typeof a) => s.spending.reduce((t, x) => t + x.total, 0)
     expect(spend(m)).toBeCloseTo(spend(a) + spend(b), 2)
-    // December's regular mortgage is housing; the past-due catch-up payment is debt (19 Nov).
+    // January's regular mortgage is housing; the past-due catch-up payment is debt (19 Nov).
     const home = m.spending.find((s) => s.key === 'home')!
     expect(home.lines.some((l) => l.key === 'mortgage_current')).toBe(true)
     const debt = m.spending.find((s) => s.key === 'debt')!

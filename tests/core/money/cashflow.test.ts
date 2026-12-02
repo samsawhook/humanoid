@@ -274,19 +274,19 @@ describe('the real plan', () => {
    * Your call, 2026-11-11: the catch-up ends in January. Whole payments — the servicer
    * counts missed payments, so two full ones beat the same money spread as partials.
    */
-  it('finishes the mortgage catch-up with two whole payments, 15 Dec and 15 Jan', () => {
-    // Your schedule (18 Nov): 1 Dec pays October, 15 Dec November, 1 Jan December,
-    // 15 Jan January — two behind today, current about 13 Jan.
-    expect(cleared.mortgage_arrears!.clearedOn! <= MORTGAGE_CATCHUP_LAST).toBe(true)
-    expect(cleared.mortgage_arrears?.clearedOn).toBe('2027-01-15')
+  it('finishes the mortgage catch-up with two whole payments, 15 Jan and 1 Mar', () => {
+    // 2 Dec: the $700 car emergency leaves the 15 Dec cheque short of a whole payment, so
+    // it is held (never a partial) and made whole on 1 Mar with the tax refund.
+    expect(MORTGAGE_CATCHUP_LAST <= '2027-01-15').toBe(true)
+    expect(cleared.mortgage_arrears?.clearedOn).toBe('2027-03-01')
     const catchups = allocations.flatMap((a) =>
       a.lines
         .filter((l) => (l.capGroup ?? l.key) === 'mortgage_arrears' && l.allocated > 0)
         .map((l) => ({ on: a.paycheck.scheduledDate, amount: l.allocated })),
     )
     expect(catchups).toEqual([
-      { on: '2026-12-15', amount: MORTGAGE_PAYMENT },
       { on: '2027-01-15', amount: MORTGAGE_PAYMENT },
+      { on: '2027-03-01', amount: MORTGAGE_PAYMENT },
     ])
   })
 
@@ -297,9 +297,11 @@ describe('the real plan', () => {
    */
   it('covers every bill, the catch-up included — all but part of Christmas (the known gap)', () => {
     // Christmas on 15 Dec; on 1 Feb the over-budget subscriptions + NordVPN show their own gap.
-    const gaps = allocations.flatMap((a) => a.lines.filter((l) => l.shortfall > 0).map((l) => l.key))
+    // The 15 Dec catch-up held whole (2 Dec) is late, not unpaid: it is paid on 1 Mar.
+    const gaps = allocations.flatMap((a) => a.lines.filter((l) => l.shortfall > 0 && !l.heldWhole).map((l) => l.key))
     expect(gaps.every((k) => ['christmas', 'subscriptions', 'subscriptions_mid', 'nordvpn'].includes(k))).toBe(true)
-    expect(allocations.find((a) => a.paycheck.scheduledDate === '2026-12-15')!.lines.find((l) => l.key === 'christmas')!.shortfall).toBeCloseTo(87.34, 2)
+    // Christmas ranks above the catch-up since 2 Dec (never the give): paid in full.
+    expect(allocations.find((a) => a.paycheck.scheduledDate === '2026-12-15')!.lines.find((l) => l.key === 'christmas')!.shortfall).toBe(0)
   })
 
   it('asks for a second FULL mortgage payment on the 15th, and only until current', () => {
@@ -363,8 +365,9 @@ describe('the real plan', () => {
         expect(l.shortfall).toBe(0)
       }
     }
-    // Every shortfall left is a genuine bill going unpaid.
-    expect(summary.totalShortfall).toBe(summary.bindingShortfall)
+    // Every shortfall left is a genuine bill going unpaid, or a whole payment held and paid later.
+    const held = allocations.reduce((t, a) => t + a.lines.filter((l) => l.heldWhole).reduce((u, l) => u + l.shortfall, 0), 0)
+    expect(summary.totalShortfall).toBeCloseTo(summary.bindingShortfall + held, 2)
   })
 
   /**
@@ -455,8 +458,10 @@ describe('the real plan', () => {
 
   it('never lets the waterfall cost a scheduled catch-up payment', () => {
     for (const a of allocations) {
+      // Held whole (never partial) when it cannot be paid whole — not cut by the waterfall.
       const line = a.lines.find((l) => l.key === 'arrears_catchup_payment')
-      if (line) expect(line.shortfall).toBe(0)
+      if (line && line.shortfall > 0) expect(line.heldWhole && line.allocated === 0).toBe(true)
+      if (line && line.shortfall > 0) expect(a.lines.filter((l) => l.swept || l.target).every((l) => l.allocated === 0)).toBe(true)
     }
   })
 
@@ -486,9 +491,11 @@ describe('the real plan', () => {
   })
 
   it('cuts strictly from the bottom of the priority order', () => {
-    for (const a of allocations.filter((x) => x.totalShortfall > 0)) {
-      const lastPaidInFull = a.lines.findLastIndex((l) => l.shortfall === 0)
-      const firstShorted = a.lines.findIndex((l) => l.shortfall > 0)
+    // A whole payment held back (heldWhole) is not a cut; it leaves the money in checking.
+    for (const a of allocations.filter((x) => x.lines.some((l) => l.shortfall > 0 && !l.heldWhole))) {
+      const ls = a.lines.filter((l) => !l.heldWhole)
+      const lastPaidInFull = ls.findLastIndex((l) => l.shortfall === 0)
+      const firstShorted = ls.findIndex((l) => l.shortfall > 0)
       expect(lastPaidInFull).toBeLessThan(firstShorted)
     }
   })
@@ -593,10 +600,11 @@ describe('clearance-first order (2026-11-12 rewrite)', () => {
     expect(c.car_payoff!.clearedOn! <= '2026-11-15').toBe(true)
     expect(c.late_payments!.clearedOn! <= '2027-02-15').toBe(true)
   })
-  it('brings the mortgage current on 15 Jan with every bill paid, and Nth is never skipped', () => {
-    expect(c.mortgage_arrears!.clearedOn).toBe('2027-01-15')
+  it('brings the mortgage current on 1 Mar with every bill paid, and Nth is never skipped', () => {
+    // 15 Jan until the $700 car emergency (2 Dec); the 15 Dec catch-up is held whole to 1 Mar.
+    expect(c.mortgage_arrears!.clearedOn).toBe('2027-03-01')
     const firsts = all.filter((a) => a.paycheck.scheduledDate.endsWith('-01'))
     for (const a of firsts) expect(a.lines.some((l) => l.key === 'nth_investments' && l.shortfall === 0)).toBe(true)
-    expect(all.every((a) => a.lines.filter((l) => !l.swept && !l.target && l.kind !== 'arrears_catchup' && !['christmas', 'subscriptions', 'subscriptions_mid', 'nordvpn'].includes(l.key)).every((l) => l.shortfall === 0))).toBe(true)
+    expect(all.every((a) => a.lines.filter((l) => !l.swept && !l.target && l.kind !== 'arrears_catchup' && !l.heldWhole && !['christmas', 'subscriptions', 'subscriptions_mid', 'nordvpn'].includes(l.key)).every((l) => l.shortfall === 0))).toBe(true)
   })
 })

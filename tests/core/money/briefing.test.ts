@@ -29,7 +29,7 @@ const XMAS_GAP = 0
 /** Subscriptions run over budget and show it themselves (19 Nov) — shown as gaps, not bills missed. */
 const GAP_LINES = ['christmas', 'subscriptions', 'subscriptions_mid', 'nordvpn']
 const unpaidBesidesChristmas = (o: ReturnType<typeof runPlan>) =>
-  o.allocations.reduce((t, a) => t + a.lines.filter((l) => !GAP_LINES.includes(l.key)).reduce((s, l) => s + l.shortfall, 0), 0)
+  o.allocations.reduce((t, a) => t + a.lines.filter((l) => !GAP_LINES.includes(l.key) && !l.heldWhole).reduce((s, l) => s + l.shortfall, 0), 0)
 const xmasShort = (o: ReturnType<typeof runPlan>) =>
   o.allocations.reduce((t, a) => t + (a.lines.find((l) => l.key === 'christmas')?.shortfall ?? 0), 0)
 

@@ -133,10 +133,10 @@ export const TODOS: Todo[] = [
   {
     id: 'nfcu-letter',
     title: 'NFCU — letter confirming the mortgage is current',
-    next: 'Once the 15 Jan payment posts, ask for it in writing.',
-    why: 'For the review file.',
-    due: '2027-01-31',
-    from: '2027-01-20',
+    next: 'Once the 1 Mar catch-up posts (the last past-due payment), ask for it in writing.',
+    why: 'For the review file. Was 15 Jan; the $700 car emergency (2 Dec) moved the last catch-up to 1 Mar.',
+    due: '2027-03-31',
+    from: '2027-03-04',
     area: 'Money',
   },
   {

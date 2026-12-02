@@ -69,7 +69,10 @@ function gapOneOff(): OneOff[] {
       // what comes after uses it.
       date: new Date(Date.parse(a.paycheck.payDate) + 86400000).toISOString().slice(0, 10) as OneOff['date'],
       amount: g.gap,
-      note: 'The bank held this much more than the plan expected (budgets that came in under). It goes back into the plan, first to whatever is short.',
+      note:
+        g.gap > 0
+          ? 'The bank held this much more than the plan expected (budgets that came in under). It goes back into the plan, first to whatever is short.'
+          : 'The bank held this much less than the plan expected (spending over budget, or something not yet recorded). The plan makes it up from what comes next.',
     },
   ]
 }

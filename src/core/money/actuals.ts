@@ -13,11 +13,11 @@
 import type { LocalDate } from '../types'
 
 export const ACTUALS_AS_OF = {
-  date: '2026-11-28' as LocalDate,
-  time: '09:28',
+  date: '2026-12-02' as LocalDate,
+  time: '17:04',
   source: 'Wells Fargo app screenshot (Joint Checking)',
   /** Available balance the bank showed at that moment. */
-  availableBalance: 3054.07,
+  availableBalance: 447.94,
 }
 
 /**
@@ -285,6 +285,24 @@ export const ACTUALS: Actual[] = [
     payday: '2026-12-01',
     status: 'pending',
   },
+  // ── From your 2 Dec screenshot (17:04, $447.94 available) ──
+  {
+    date: '2026-12-01',
+    amount: 700,
+    description: 'Venmo to Sommer — car emergency',
+    oneOffKey: 'car_repair_dec_2',
+    payday: '2026-12-01',
+    status: 'posted',
+  },
+  { date: '2026-12-02', amount: 69.72, description: 'GEICO — auto liability', lineKey: 'auto_liability', payday: '2026-12-01', status: 'pending' },
+  { date: '2026-12-02', amount: 28.14, description: 'Google Workspace', lineKey: 'subscriptions', payday: '2026-12-01', status: 'pending' },
+  { date: '2026-12-02', amount: 81.15, description: 'Amazon', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'pending' },
+  { date: '2026-12-02', amount: 27.89, description: 'DoorDash', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'pending' },
+  // Not on the screen but implied by the balance: $3,054.07 on 28 Nov − $447.94 now − the
+  // $907.90 shown = $1,698.23, which is the mortgage autopay, the Chase draft and the $200
+  // car repair ($1,691.79) within $6.44. ASSUMED until a screenshot shows them.
+  { date: '2026-12-01', amount: 1381.79, description: 'NFCU mortgage — autopay (assumed)', lineKey: 'mortgage_current', payday: '2026-12-01', status: 'pending' },
+  { date: '2026-12-01', amount: 110, description: 'Chase agreement — draft (assumed)', lineKey: 'debt_agreements', payday: '2026-12-01', status: 'pending' },
 ]
 
 /** Spent so far against one plan line or one-off, on one paycheck. */
