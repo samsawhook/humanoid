@@ -13,11 +13,11 @@
 import type { LocalDate } from '../types'
 
 export const ACTUALS_AS_OF = {
-  date: '2026-12-02' as LocalDate,
-  time: '17:04',
-  source: 'Wells Fargo app screenshot (Joint Checking)',
+  date: '2026-12-06' as LocalDate,
+  time: '14:03',
+  source: 'Wells Fargo app screenshots (Joint Checking, posted list to 2 Dec)',
   /** Available balance the bank showed at that moment. */
-  availableBalance: 447.94,
+  availableBalance: 13.23,
 }
 
 /**
@@ -283,9 +283,15 @@ export const ACTUALS: Actual[] = [
     description: 'Venmo to Sommer — car repair',
     oneOffKey: 'car_repair_dec',
     payday: '2026-12-01',
-    status: 'pending',
+    status: 'posted',
   },
-  // ── From your 2 Dec screenshot (17:04, $447.94 available) ──
+  // ── 6 Dec screenshots (posted list 30 Nov – 2 Dec) ──
+  // Ties exactly to the 2 Dec $447.94: $3,054.07 − 41 + 50 − 200 − 1,381.79 − 700 − 26.65
+  // − 99.79 − 69.72 − 28.14 − 81.15 − 27.89 = $447.94. No Chase draft yet. Then the $416
+  // wire and its $30 fee left $1.94; $13.23 on 6 Dec (the −$16.60 since is not on screen).
+  { date: '2026-11-30', amount: 41, description: 'Venmo payment', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-11-30', amount: -50, description: 'Zelle in from a friend', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-11-30', amount: 1381.79, description: 'NFCU mortgage — December (ACH)', lineKey: 'mortgage_current', payday: '2026-12-01', status: 'posted' },
   {
     date: '2026-12-01',
     amount: 700,
@@ -294,15 +300,16 @@ export const ACTUALS: Actual[] = [
     payday: '2026-12-01',
     status: 'posted',
   },
-  { date: '2026-12-02', amount: 69.72, description: 'GEICO — auto liability', lineKey: 'auto_liability', payday: '2026-12-01', status: 'pending' },
-  { date: '2026-12-02', amount: 28.14, description: 'Google Workspace', lineKey: 'subscriptions', payday: '2026-12-01', status: 'pending' },
-  { date: '2026-12-02', amount: 81.15, description: 'Amazon', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'pending' },
+  { date: '2026-12-01', amount: 26.65, description: 'Squarespace', lineKey: 'subscriptions', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-12-01', amount: 99.79, description: 'Hugedomains — sawhook.com', lineKey: 'subscriptions', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-12-02', amount: 69.72, description: 'GEICO — auto liability', lineKey: 'auto_liability', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-12-02', amount: 28.14, description: 'Google Workspace', lineKey: 'subscriptions', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-12-02', amount: 81.15, description: 'Amazon', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'posted' },
   { date: '2026-12-02', amount: 27.89, description: 'DoorDash', lineKey: 'living_deployed', sub: 'personal_local', payday: '2026-12-01', status: 'pending' },
-  // Not on the screen but implied by the balance: $3,054.07 on 28 Nov − $447.94 now − the
-  // $907.90 shown = $1,698.23, which is the mortgage autopay, the Chase draft and the $200
-  // car repair ($1,691.79) within $6.44. ASSUMED until a screenshot shows them.
-  { date: '2026-12-01', amount: 1381.79, description: 'NFCU mortgage — autopay (assumed)', lineKey: 'mortgage_current', payday: '2026-12-01', status: 'pending' },
-  { date: '2026-12-01', amount: 110, description: 'Chase agreement — draft (assumed)', lineKey: 'debt_agreements', payday: '2026-12-01', status: 'pending' },
+  // The Nth money went by wire after all (the ACH chain is not set up yet): $416, all there
+  // was, plus Wells Fargo's $30 wire fee — $446 of the $500 line.
+  { date: '2026-12-02', amount: 416, description: 'Nth — wire to Bank of America', lineKey: 'nth_investments', payday: '2026-12-01', status: 'posted' },
+  { date: '2026-12-02', amount: 30, description: 'Nth — outgoing wire fee', lineKey: 'nth_investments', payday: '2026-12-01', status: 'posted' },
 ]
 
 /** Spent so far against one plan line or one-off, on one paycheck. */
