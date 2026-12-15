@@ -92,8 +92,8 @@ export const TODOS: Todo[] = [
   {
     id: 'odp-claim',
     title: 'Finance — ODP is missing from your pay',
-    next: 'Pull your latest LES (myPay) and look for "ODP" under Entitlements. If it is not there, take your orders to finance / the unit S1: ask them to start Operational Deployment Pay ($240/mo, Army deployments over 60 days) and back-pay it to the start of the deployment.',
-    why: 'Your Oct and Nov pay are identical ($4,005.10) with no $240 step after day 60. Owed so far ~$800–1,100; ~$1,350 more through June. The plan counts none of it until it lands.',
+    next: 'Pull your latest LES (myPay) and look for "ODP" under Entitlements. If it is not there, take your orders to finance / the unit S1: ask them to start Operational Deployment Pay ($240/mo, Army deployments over 60 days) and back-pay it from your theater arrival (4 Sep), the start date in the June 2025 Army G-1 update. Check that DTAS shows 4 Sep: that record sets the start.',
+    why: 'A buddy’s LES shows the HDP/ODP line at $50, which is HDP only; with ODP it would be ~$290. $8 a day from 4 Sep is ~$816 owed by 15 Dec, ~$2,180 for the whole tour. The plan counts none of it until it lands.',
     due: '2026-12-31',
     area: 'Army & VA',
   },
