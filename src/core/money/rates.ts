@@ -2,7 +2,7 @@
  * Pay rates and the deployment entitlement timeline.
  *
  * ────────────────────────────────────────────────────────────────────────────
- *  Base pay, BAH, FSA, IDP and HDP-L are all confirmed figures as of 2026-08-05.
+ *  Base pay, BAH, FSA, IDP and ODP are all confirmed figures as of 2026-08-05.
  *  BAS and the tax rates remain estimates — see the `confidence` field on each.
  * ────────────────────────────────────────────────────────────────────────────
  *
@@ -51,11 +51,11 @@ export const TIMELINE = {
   theaterArrival: '2026-09-04' as LocalDate,
   /** FSA — 30 days from pre-mob start (2026-07-31). Confirmed. */
   fsaStart: '2026-08-30' as LocalDate,
-  /** HDP-L in the plan from here: 60 days from pre-mob start (2026-07-31), as confirmed 5 Aug. (`odp` in the code: it was labelled ODP until 15 Dec.) */
+  /** ODP — 60 days from pre-mob start (2026-07-31). Confirmed. */
   odpStart: '2026-09-29' as LocalDate,
   /**
    * Leaving theatre. Your read, 2026-11-14: "probably back in June". Was the 11-month
-   * read (4 Aug). FSA, IDP and HDP-L stop here, and so do SDP deposits.
+   * read (4 Aug). FSA, IDP and ODP stop here, and so do SDP deposits.
    * `date_confidence: low` — a planning assumption, not a fact.
    */
   expectedReturn: '2027-06-05' as LocalDate,
@@ -66,7 +66,7 @@ export const TIMELINE = {
   czteEnd: '2027-06-30' as LocalDate,
   /**
    * Released from active duty. Your guess, 2026-11-14: paid "with leave etc through July".
-   * July pay is full base, BAH and BAS, but taxed — no CZTE, FSA, IDP or HDP-L.
+   * July pay is full base, BAH and BAS, but taxed — no CZTE, FSA, IDP or ODP.
    */
   refrad: '2027-07-31' as LocalDate,
   /** The last active-duty payday — the end of every deployed-pay projection. */
@@ -130,19 +130,19 @@ export const ENTITLEMENTS: Entitlement[] = [
     activeTo: TIMELINE.expectedReturn,
     confidence: 'high',
     note:
-      '$225/mo is the IDP/HFP rate. The $100 row below is HDP-L (your correction, 15 Dec: ' +
-      'it was labelled ODP).',
+      'You called this "HDP is $225". $225/mo is the standard IDP/HFP rate, so I have ' +
+      'labelled it IDP. If you are also drawing a separate HDP-L, add it as its own row.',
   },
   {
     key: 'odp',
-    label: 'HDP-L — Hardship Duty Pay (location), $100 tier',
+    label: 'ODP — $100 tier',
     monthlyAmount: 100,
     taxable: true,
     fica: false,
     activeFrom: TIMELINE.odpStart,
     activeTo: TIMELINE.expectedReturn,
     confidence: 'high',
-    note: 'Confirmed 2026-08-05 at $100. HDP-L pays by location in $50 / $100 / $150 tiers. Was labelled ODP until 15 Dec (your correction).',
+    note: 'Confirmed 2026-08-05. Starts 60 days after pre-mob began.',
   },
 ]
 
