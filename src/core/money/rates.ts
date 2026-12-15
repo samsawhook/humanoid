@@ -2,7 +2,7 @@
  * Pay rates and the deployment entitlement timeline.
  *
  * ────────────────────────────────────────────────────────────────────────────
- *  Base pay, BAH, FSA, IDP and ODP are all confirmed figures as of 2026-08-05.
+ *  Base pay, BAH, FSA, IDP and the $100 (HDP-L) are all confirmed figures as of 2026-08-05.
  *  BAS and the tax rates remain estimates — see the `confidence` field on each.
  * ────────────────────────────────────────────────────────────────────────────
  *
@@ -130,19 +130,23 @@ export const ENTITLEMENTS: Entitlement[] = [
     activeTo: TIMELINE.expectedReturn,
     confidence: 'high',
     note:
-      'You called this "HDP is $225". $225/mo is the standard IDP/HFP rate, so I have ' +
-      'labelled it IDP. If you are also drawing a separate HDP-L, add it as its own row.',
+      '$225/mo is the standard IDP/HFP rate. The $100 HDP-L is its own row below.',
   },
   {
     key: 'odp',
-    label: 'ODP — $100 tier',
+    label: 'HDP-L — Hardship Duty Pay (location), $100 tier',
     monthlyAmount: 100,
     taxable: true,
     fica: false,
     activeFrom: TIMELINE.odpStart,
     activeTo: TIMELINE.expectedReturn,
     confidence: 'high',
-    note: 'Confirmed 2026-08-05. Starts 60 days after pre-mob began.',
+    note:
+      'The $100 confirmed 2026-08-05, labelled ODP until 15 Dec. ODP (Operational Deployment Pay) ' +
+      'is in fact a flat $240/mo for an Army deployment over 60 days; $100 is an HDP-L tier. ' +
+      'The deposits fit $100 here and show no $240 step after day 60 (Oct and Nov 1st cheques ' +
+      'are both $4,005.10), so ODP looks unpaid — it is NOT in the plan until it shows on the LES. ' +
+      'See the odp-claim to-do.',
   },
 ]
 

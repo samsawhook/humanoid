@@ -22,7 +22,7 @@ export default function HomePage() {
     { label: 'Ship out', date: TIMELINE.deploymentStart, note: 'Pre-mob started 2026-07-31.' },
     { label: 'CZTE opens', date: TIMELINE.czteStart, note: 'Tax-free window. Decide allocation before it opens, not after.' },
     { label: 'FSA starts', date: TIMELINE.fsaStart, note: 'Start date unconfirmed — see rates.ts.' },
-    { label: 'ODP starts', date: TIMELINE.odpStart, note: '"60 days from start" was ambiguous; assumed from deployment.' },
+    { label: '$100 pay (HDP-L) in the plan from', date: TIMELINE.odpStart, note: 'Labelled ODP until 15 Dec. Real ODP ($240/mo) is not on your pay yet — see the to-do.' },
     { label: 'Expected return', date: TIMELINE.expectedReturn, note: '11-month read. Orders run to ' + TIMELINE.ordersMaxEnd + '.' },
   ]
     .map((w) => ({ ...w, days: localDaysBetween(today, w.date) }))

@@ -90,6 +90,14 @@ export const TODOS: Todo[] = [
     area: 'Money',
   },
   {
+    id: 'odp-claim',
+    title: 'Finance — ODP is missing from your pay',
+    next: 'Pull your latest LES (myPay) and look for "ODP" under Entitlements. If it is not there, take your orders to finance / the unit S1: ask them to start Operational Deployment Pay ($240/mo, Army deployments over 60 days) and back-pay it to the start of the deployment.',
+    why: 'Your Oct and Nov pay are identical ($4,005.10) with no $240 step after day 60. Owed so far ~$750–1,000; ~$1,350 more through June. The plan counts none of it until it lands.',
+    due: '2026-12-31',
+    area: 'Army & VA',
+  },
+  {
     id: 'nelnet-deferment',
     title: 'Call Nelnet — military service deferment',
     next: 'Ask for the deferment and the 0% interest benefit for imminent-danger service.',
